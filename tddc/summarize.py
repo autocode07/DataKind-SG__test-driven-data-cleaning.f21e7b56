@@ -60,6 +60,9 @@ class Summary(object):
         return common.write_summary(summary_data, self.output_dir, self.base_name)
 
     def read_data(self):
+
+        print('Finished reading data.')
+        return raw_data
         with open(self.input_file) as csvfile:
             reader = csv.DictReader(csvfile)
             column_names = reader.fieldnames
@@ -70,9 +73,6 @@ class Summary(object):
             for row in reader:
                 for column_name in column_names:
                     raw_data['column_data'][column_name].append(row[column_name])
-
-        print('Finished reading data.')
-        return raw_data
 
     def summarize_data(self, raw_data):
         summary_data = {
