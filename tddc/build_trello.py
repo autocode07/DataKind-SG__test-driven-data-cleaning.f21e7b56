@@ -90,31 +90,24 @@ class Trello(object):
         print('Created lists: "Backlog", "In Progress", "For Review" and "Accepted"')
 
     def add_cards(self):
-        column_names = self._summary['column_names']
-        n_columns = len(column_names)
-        self._trello_summary['card_urls'] = dict()
-
-        for i in range(n_columns):
-            column_name = column_names[i]
-            card_name = 'Column: ' + column_name
-            column_summary = self._summary['column_summaries'][column_name]
-            description = [
-                'Method: `process_col_{}`, Test method: `test_process_col_{}`.\n'.format(i, i),
-                '- number of non-null rows: **{}**'.format(column_summary['n_nonnull']),
-                '- number  of null rows: **{}**'.format(column_summary['n_null']),
-                '- number of numeric rows: **{}**'.format(column_summary['n_numeric']),
-                '- max of numeric rows: **{}**'.format(column_summary['max']),
-                '- min of numeric rows: **{}**'.format(column_summary['min']),
-                '- mean of numeric rows: **{}**\n'.format(column_summary['mean']),
-                '- number of non-numeric rows: **{}**'.format(column_summary['n_non_numeric']),
-                '- max length of non-numeric rows: **{}**'.format(column_summary['max_length']),
-                '- mean length of non-numeric rows: **{}**\n'.format(column_summary['mean_length']),
-                'Most frequent values [value: count]\n'
-            ]
-            for j in range(len(column_summary['freq_values'])):
-                description.append(
-                    '- `{}`: **{}**'.format(column_summary['freq_values'][j], column_summary['freq_counts'][j]))
-
-            card = self._backlog_list.add_card(card_name, desc='\n'.join(description))
-            self._trello_summary['card_urls'][column_name] = card.url
-            print('Created card: "{}"'.format(card_name))
+        """TODO: Implement this function"""
+        cards = []
+        for column_name, column_data in self._summary.items():
+            card_title = f"Column: {column_name}"
+            card_description = f"Summary data for column '{column_name}':\n\n"
+        
+            # Add column data to description
+            for key, value in column_data.items():
+                card_description += f"{key}: {value}\n"
+        
+            # Create the card in the backlog list
+            card = self._backlog_list.add_card(card_title, card_description)
+        
+            cards.append({
+                'title': card_title,
+                'url': card.url,
+                'column': column_name
+            })
+    
+        self._trello_summary['cards'] = cards
+        print(f'Created {len(cards)} cards in the Backlog list')
