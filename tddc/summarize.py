@@ -61,7 +61,6 @@ class Summary(object):
 
     def read_data(self):
         with open(self.input_file) as csvfile:
-            reader = csv.DictReader(csvfile)
             column_names = reader.fieldnames
             raw_data = {
                 'column_names': column_names,
